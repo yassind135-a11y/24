@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy 3 Months — Y ♡ R</title>
+
+<!-- الخطوط: Tajawal للعربي (واضح) + Playfair للاتيني + Poppins/Tajawal للنصوص -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/transition.css">
+</head>
+<body>
+
+<!-- ============================================================
+     موسيقى الخلفية الدائمة music1 — عنصر واحد ثابت، لا يتوقف أبدًا
+     ============================================================ -->
+<audio id="bg-music" src="assets/music/music1.mp3" loop preload="auto"></audio>
+
+<!-- موسيقى الأقسام (تعمل فوق music1 وتتوقف عند مغادرة قسمها) -->
+<audio id="music2" src="assets/music/music2.mp3" preload="auto"></audio>
+<audio id="music3" src="assets/music/music3.mp3" preload="auto"></audio>
+<audio id="music4" src="assets/music/music4.mp3" preload="auto"></audio>
+<audio id="music5" src="assets/music/music5.mp3" preload="auto"></audio>
+<audio id="music6" src="assets/music/music6.mp3" preload="auto"></audio>
+
+<!-- صوت النقرة الموحّد لكل الأزرار -->
+<audio id="click-sound" src="assets/audio/click.mp3" preload="auto"></audio>
+
+<!-- خلفية القلوب والورد العائمة (عبر كامل الموقع) -->
+<div id="float-bg" aria-hidden="true"></div>
+
+<!-- زر تشغيل الصوت (يظهر قبل أول تفاعل بسبب سياسة autoplay) -->
+<button id="sound-start" type="button" aria-label="تشغيل التجربة">
+  <span class="sound-start-heart">♡</span>
+  <span>اضغطي لبدء الحكاية</span>
+</button>
+
+<main id="app">
+
+  <!-- ==========================================================
+       القسم 1 — الافتتاح
+       ========================================================== -->
+  <section id="section-1" class="section active" data-section="1">
+    <div class="s1-inner">
+      <p class="s1-poem">
+        قَالَ فِي وَصْفِهَا إِنَّهَا كَالْقَمَر<br>
+        جَمِيلَةٌ عَيْنَاهَا سِكْر<br>
+        وَوَجْهُهَا بَحْرٌ يَغْرَقُ كُلَّ مَن نَظَر<br>
+        قَالُوا مَن هِيَ؟<br>
+        قَالَ: هِيَ مَن تَقْرَأُ الآنَ، وَبَسْمَتُهَا أَجْمَلُ مَنْظَر
+      </p>
+      <!-- صندوق الهدية → القسم 2 -->
+      <button class="gift-btn" type="button" data-goto="section-2" aria-label="افتحي الهدية">
+        <span class="gift-box"><span class="gift-lid"></span><span class="gift-bow"></span><span class="gift-body"></span><span class="gift-ribbon"></span></span>
+        <span class="gift-hint">افتحي هديتك</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       القسم 2 — شاشة القفل
+       ========================================================== -->
+  <section id="section-2" class="section" data-section="2">
+    <video id="lock-video" class="lock-bg-video" src="assets/video/vid1.MP4" autoplay loop muted playsinline></video>
+    <div class="lock-overlay">
+      <div class="lock-title">السنة التي وُلد فيها القمر؟</div>
+      <div class="lock-dots" id="lock-dots">
+        <span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span><span class="dot dot-4"></span>
+      </div>
+      <div class="lock-keypad" id="lock-keypad">
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" data-key="clear" class="key-clear">✕</button>
+        <button type="button" data-key="0">0</button>
+        <button type="button" data-key="gift" class="key-gift" disabled aria-label="صندوق الهدية">
+          <span class="mini-gift">🎁</span>
+        </button>
+      </div>
+      <div class="lock-fingerprint" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       القسم 3 — أحجية الصورة "Put Us Together"
+       ========================================================== -->
+  <section id="section-3" class="section" data-section="3">
+    <div class="puzzle-card">
+      <h2 class="puzzle-title"><span class="puzzle-icon">🧩</span> Put Us Together</h2>
+      <div class="puzzle-counter"><span id="puzzle-count">0</span> / 16 pieces</div>
+      <div class="puzzle-grid" id="puzzle-grid"><!-- 16 خانة تُبنى بالـ JS --></div>
+      <div class="puzzle-tray" id="puzzle-tray"><!-- القطع المبعثرة --></div>
+      <div class="puzzle-complete" id="puzzle-complete" hidden>
+        <p class="puzzle-message">ياحلمي، متى ستُصبح واقِعي؟ 🥺</p>
+        <button class="gift-btn" type="button" data-goto="section-4" aria-label="افتحي الهدية">
+          <span class="gift-box"><span class="gift-lid"></span><span class="gift-bow"></span><span class="gift-body"></span><span class="gift-ribbon"></span></span>
+          <span class="gift-hint">هدية أخرى</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       القسم 4 — الذكرى (طويل، تمرير عمودي)
+       ========================================================== -->
+  <section id="section-4" class="section section-scroll" data-section="4">
+    <div class="s4-inner">
+      <h1 class="s4-title">Happy 3 Months, My Princess</h1>
+      <div class="s4-ornament">✦ ♡ ✦</div>
+
+      <div class="s4-counter-card">
+        <div class="s4-counter" id="live-counter">…</div>
+        <p class="s4-counter-sub">And every second with you is my favorite second.</p>
+      </div>
+
+      <div class="s4-heart-wrap">
+        <div class="s4-heart" id="s4-heart">
+          <span class="heart-letter letter-y">Y</span>
+          <span class="heart-shape">♡</span>
+          <span class="heart-letter letter-r">R</span>
+        </div>
+      </div>
+
+      <button class="envelope-btn" id="envelope-main" type="button">
+        <span class="env-icon">💌</span>
+        <span>افتحي هذه الرسالة 💌</span>
+      </button>
+
+      <div class="s4-bouquet">
+        <img src="assets/image/png7.png" alt="باقة ورد" loading="lazy">
+      </div>
+
+      <button class="gift-btn" type="button" data-goto="section-5" aria-label="افتحي الهدية">
+        <span class="gift-box"><span class="gift-lid"></span><span class="gift-bow"></span><span class="gift-body"></span><span class="gift-ribbon"></span></span>
+        <span class="gift-hint">في حاجة أخرى تستناك</span>
+      </button>
+      <div class="s4-spacer"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       القسم 5 — التفاعل
+       ========================================================== -->
+  <section id="section-5" class="section section-scroll" data-section="5">
+    <div class="s5-inner">
+      <div class="s5-video-wrap">
+        <video id="s5-video" src="assets/video/vid2.MP4" playsinline preload="metadata"></video>
+        <button class="s5-video-play" id="s5-video-play" type="button" aria-label="تشغيل الفيديو">▶</button>
+      </div>
+
+      <button class="s5-music-btn" id="s5-music-btn" type="button">🎵 شغّلي الأغنية</button>
+      <div class="s5-dance-cat" id="s5-dance-cat" hidden>
+        <img src="assets/gif/gif1.gif" alt="قطة ترقص">
+      </div>
+
+      <button class="envelope-btn" id="envelope-sorry" type="button">
+        <span class="env-icon">💌</span>
+        <span>رسالة ليك إنتِ</span>
+      </button>
+
+      <!-- سلسلة Yes / No -->
+      <div class="yesno-block" id="yesno-block">
+        <p class="yesno-question">تعطيني فرصة أخرى؟ ❤️</p>
+        <div class="yesno-row">
+          <div class="yes-side">
+            <img class="gif-beg" src="assets/gif/gif2.gif" alt="قطة تترجى">
+            <button class="yes-btn" id="yes-btn" type="button">
+              <img class="gif-tap" src="assets/gif/gif4.gif" alt="">
+              Yes
+            </button>
+          </div>
+          <div class="no-side" id="no-side">
+            <img class="gif-kick" id="gif-kick" src="assets/gif/gif3.gif" alt="" hidden>
+            <button class="no-btn" id="no-btn" type="button">No</button>
+          </div>
+        </div>
+        <div class="yes-result" id="yes-result" hidden>
+          <button class="gif5-btn" id="gif5-btn" type="button" data-goto="section-6" aria-label="افتحي الهدية">
+            <img src="assets/gif/gif5.gif" alt="قطة تمسك هدية">
+          </button>
+          <p class="yes-result-hint">اضغطي على الهدية 🎁</p>
+        </div>
+      </div>
+      <div class="s5-spacer"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       القسم 6 — الختام
+       ========================================================== -->
+  <section id="section-6" class="section section-scroll" data-section="6">
+    <div class="s6-inner">
+      <p class="s6-line">هذا انا نهار عرسي لابس هكا</p>
+      <img class="s6-img" src="assets/image/png8.png" alt="">
+      <p class="s6-line">تعرفي علاش</p>
+      <p class="s6-line">تحبي تعرفي علاش شوفي لوطة 👇🏻</p>
+      <div class="s6-gap"></div>
+      <div class="s6-finale">
+        <p class="s6-pulse" id="s6-pulse">لأنني متزوج قمر ❤️‍🔥</p>
+        <img class="s6-img" src="assets/image/png9.png" alt="">
+      </div>
+      <button class="restart-btn" id="restart-btn" type="button">↺ نرجعوا من الأول</button>
+      <div class="s6-spacer"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     طبقة الانتقال السينمائي (صندوق الهدية + الزهور + الستارة)
+     ============================================================ -->
+<div id="transition-overlay" aria-hidden="true">
+  <div class="t-gift" id="t-gift">
+    <span class="t-gift-lid"></span>
+    <span class="t-gift-bow"></span>
+    <span class="t-gift-body"></span>
+    <span class="t-gift-ribbon"></span>
+    <span class="t-gift-glow"></span>
+  </div>
+  <div id="t-flowers"></div>
+</div>
+
+<!-- نافذة الرسائل السينمائية (ظرف القسم 4 ورسالة الاعتذار) -->
+<div id="letter-modal" hidden>
+  <div class="letter-backdrop"></div>
+  <div class="letter-paper" id="letter-paper">
+    <button class="letter-close" id="letter-close" type="button" aria-label="إغلاق">×</button>
+    <div class="letter-content" id="letter-content"></div>
+    <div class="letter-hearts" aria-hidden="true"></div>
+  </div>
+</div>
+
+<script src="assets/js/transition.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

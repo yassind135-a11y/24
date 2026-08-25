@@ -1,0 +1,528 @@
+/* ============================================================
+   Happy 3 Months — Y ♡ R
+   الأنماط العامة لكل الأقسام الستة
+   الخلفية: أبيض × وردي فاتح ناعم — أسلوب Cinematic Luxury
+   ============================================================ */
+
+:root {
+  --pink-50:  #fff5f8;
+  --pink-100: #ffe4ee;
+  --pink-200: #ffc9dd;
+  --pink-400: #f78fb3;
+  --pink-600: #e0568a;
+  --cream:    #fffaf3;
+  --ink:      #4a2b3a;
+  --serif-ar: 'Tajawal', sans-serif;
+  --serif-en: 'Playfair Display', serif;
+  --sans:     'Tajawal', 'Poppins', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: linear-gradient(160deg, #ffffff 0%, var(--pink-50) 45%, var(--pink-100) 100%);
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+img, video { max-width: 100%; display: block; }
+
+/* ---------- نظام الأقسام: قسم واحد ظاهر فقط ---------- */
+.section {
+  position: fixed;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+}
+.section.active { display: block; }
+.section-scroll.active { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+/* ---------- خلفية القلوب/الورد العائمة ---------- */
+#float-bg {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+#float-bg.t-paused .float-item { animation-play-state: paused; }
+.float-item {
+  position: absolute;
+  bottom: -8vh;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  filter: drop-shadow(0 2px 6px rgba(224, 86, 138, .15));
+  user-select: none;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: .35; }
+  90%  { opacity: .3; }
+  100% { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+}
+
+/* ---------- زر بدء الصوت (سياسة autoplay) ---------- */
+#sound-start {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; flex-direction: column; gap: 14px;
+  align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #fff, var(--pink-50), var(--pink-100));
+  font-size: 1.25rem; color: var(--pink-600); font-weight: 500;
+  transition: opacity .6s ease;
+}
+#sound-start.hidden { opacity: 0; pointer-events: none; }
+.sound-start-heart { font-size: 3rem; animation: pulse 1.6s ease-in-out infinite; }
+
+/* ---------- صندوق الهدية (نفس التصميم في كل الأقسام) ---------- */
+.gift-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  margin: 34px auto 0;
+  animation: giftFloat 3s ease-in-out infinite;
+}
+.gift-hint { font-size: .95rem; color: var(--pink-600); font-weight: 500; }
+.gift-box { position: relative; width: 86px; height: 92px; display: block; }
+.gift-body {
+  position: absolute; bottom: 0; left: 8px; right: 8px; height: 56px;
+  background: linear-gradient(180deg, #6fa8ff, #3f6fe0);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(63, 111, 224, .35), inset 0 2px 6px rgba(255,255,255,.35);
+}
+.gift-lid {
+  position: absolute; bottom: 54px; left: 2px; right: 2px; height: 18px;
+  background: linear-gradient(180deg, #8db8ff, #4f7fe8);
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(63,111,224,.3);
+}
+.gift-ribbon {
+  position: absolute; bottom: 0; left: 50%; width: 12px; height: 72px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #ffd6e6, #f78fb3);
+  border-radius: 3px;
+}
+.gift-bow {
+  position: absolute; top: 0; left: 50%; width: 34px; height: 18px;
+  transform: translateX(-50%);
+}
+.gift-bow::before, .gift-bow::after {
+  content: ''; position: absolute; top: 0; width: 16px; height: 16px;
+  background: #f78fb3; border-radius: 50% 50% 50% 0;
+}
+.gift-bow::before { left: 0; transform: rotate(-45deg); }
+.gift-bow::after  { right: 0; transform: rotate(135deg); }
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+
+/* ============================================================
+   القسم 1 — الافتتاح
+   ============================================================ */
+#section-1 { z-index: 10; }
+.s1-inner {
+  height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.s1-poem {
+  font-family: var(--serif-ar);
+  font-size: clamp(1.35rem, 5.2vw, 2.1rem);
+  font-weight: 500;
+  line-height: 2;
+  color: var(--ink);
+  text-shadow: 0 2px 14px rgba(247, 143, 179, .25);
+  animation: fadeUp 1.4s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   القسم 2 — شاشة القفل
+   ============================================================ */
+#section-2 { z-index: 10; background: #0a0a12; }
+.lock-bg-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(.55) saturate(1.1);
+}
+.lock-overlay {
+  position: relative; z-index: 2;
+  height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 26px;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.06), transparent 60%);
+  backdrop-filter: blur(2px);
+}
+.lock-title {
+  color: #fff;
+  font-family: var(--serif-ar);
+  font-size: clamp(1.2rem, 4.6vw, 1.7rem);
+  font-weight: 700;
+  text-shadow: 0 2px 16px rgba(0,0,0,.6);
+}
+.lock-dots { display: flex; gap: 18px; }
+.lock-dots .dot {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 1.6px solid rgba(255,255,255,.85);
+  background: transparent;
+  transition: background .2s ease, transform .2s ease;
+}
+.lock-dots .dot-1 { background: #f3e2c7; border-color: #f3e2c7; }
+.lock-dots .dot-2 { background: #3a3a44; border-color: #3a3a44; }
+.lock-dots .dot.filled { background: #fff; transform: scale(1.15); }
+.lock-dots.shake { animation: shake .45s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); } 40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); } 80% { transform: translateX(6px); }
+}
+.lock-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 74px);
+  gap: 16px;
+  direction: ltr;
+}
+.lock-keypad button {
+  width: 74px; height: 74px; border-radius: 50%;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(8px);
+  color: #fff; font-size: 1.55rem; font-weight: 300;
+  transition: background .15s ease, transform .1s ease;
+}
+.lock-keypad button:active { background: rgba(255,255,255,.28); transform: scale(.94); }
+.key-clear { font-size: 1.2rem !important; }
+.key-gift { font-size: 1.5rem !important; opacity: .35; }
+.key-gift.enabled { opacity: 1; animation: pulse 1.4s ease-in-out infinite; box-shadow: 0 0 22px rgba(247,143,179,.55); }
+.lock-fingerprint {
+  position: absolute; bottom: 5%; left: 50%;
+  width: 56px; height: 56px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.12);
+  opacity: .25;
+  background: radial-gradient(circle, rgba(255,255,255,.1), transparent 70%);
+}
+
+/* ============================================================
+   القسم 3 — الأحجية
+   ============================================================ */
+#section-3 {
+  z-index: 10;
+  background: linear-gradient(165deg, var(--cream), var(--pink-100));
+  overflow-y: auto;
+}
+.puzzle-card {
+  min-height: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 34px 18px 50px;
+}
+.puzzle-title {
+  font-family: var(--serif-en);
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  color: var(--pink-600);
+  display: flex; align-items: center; gap: 10px;
+}
+.puzzle-counter { margin: 10px 0 20px; font-weight: 600; color: var(--ink); letter-spacing: .5px; direction: ltr; }
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: min(88vw, 340px);
+  aspect-ratio: 1;
+  direction: ltr;              /* مهم: الصفحة RTL — بدونه تُرتَّب الخانات معكوسة أفقيًا */
+  transition: filter .8s ease;
+}
+.puzzle-grid.done { filter: drop-shadow(0 0 26px rgba(247,143,179,.6)); animation: doneZoom 1.2s ease; }
+@keyframes doneZoom { 0% { transform: scale(1); } 40% { transform: scale(1.05); } 100% { transform: scale(1); } }
+.puzzle-slot {
+  border: 2px dashed var(--pink-400);
+  border-radius: 10px;
+  background: rgba(255,255,255,.4);
+  transition: border-color .4s ease;
+}
+.puzzle-grid.done .puzzle-slot { border-color: transparent; }
+.puzzle-slot.filled, .puzzle-piece {
+  background-image: url('../image/png6.png');
+  background-size: 400% 400%;
+  border-radius: 10px;
+}
+.puzzle-slot.filled { border: none; animation: pop .35s ease; }
+.puzzle-slot.wrong { animation: shake .4s ease; }
+@keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.puzzle-tray {
+  display: grid;
+  grid-template-columns: repeat(4, 62px);   /* 4 تحت 4 — شبكة مرتبة */
+  gap: 10px;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 10px 6px;
+  direction: ltr;
+}
+.puzzle-piece {
+  width: 62px; height: 62px;
+  /* إطار عبر box-shadow بدل border حتى لا تُقتطع القصاصة من حوافها */
+  box-shadow: 0 0 0 2px #fff, 0 4px 12px rgba(224,86,138,.25);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.puzzle-piece.selected { transform: scale(1.14); box-shadow: 0 0 0 3px var(--pink-600), 0 6px 16px rgba(224,86,138,.4); }
+.puzzle-complete { text-align: center; margin-top: 26px; animation: fadeUp 1s ease both; }
+.puzzle-message {
+  font-family: var(--serif-ar);
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  font-weight: 700;
+  color: var(--pink-600);
+}
+
+/* ============================================================
+   القسم 4 — الذكرى
+   ============================================================ */
+#section-4 { z-index: 10; background: linear-gradient(170deg, #fff, var(--pink-50) 40%, var(--pink-100)); }
+.s4-inner {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 60px 22px 40px;
+  text-align: center;
+}
+.s4-title {
+  font-family: var(--serif-en);
+  font-size: clamp(1.7rem, 7vw, 2.6rem);
+  color: var(--pink-600);
+  animation: fadeUp 1.2s ease both;
+}
+.s4-ornament { margin: 12px 0 30px; color: var(--pink-400); letter-spacing: 10px; animation: fadeUp 1.2s .3s ease both; }
+.s4-counter-card {
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(247,143,179,.3);
+  border-radius: 20px;
+  padding: 22px 26px;
+  box-shadow: 0 10px 34px rgba(224,86,138,.14);
+  animation: fadeUp 1.2s .5s ease both;
+}
+.s4-counter { font-size: clamp(1.05rem, 4.4vw, 1.4rem); font-weight: 700; color: var(--ink); }
+.s4-counter-sub { margin-top: 10px; font-family: var(--serif-en); font-style: italic; color: var(--pink-600); font-size: .95rem; }
+.s4-heart-wrap { margin: 44px 0 10px; }
+.s4-heart {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--serif-en);
+  font-size: clamp(2.6rem, 11vw, 4rem);
+  color: var(--pink-600);
+}
+.heart-shape { animation: pulse 1.5s ease-in-out infinite; font-size: 1.25em; text-shadow: 0 0 30px rgba(224,86,138,.5); }
+.letter-y { animation: slideInLeft 1.2s ease both; }
+.letter-r { animation: slideInRight 1.2s ease both; }
+@keyframes slideInLeft  { from { opacity: 0; transform: translateX(-46px); } to { opacity: 1; transform: none; } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(46px); }  to { opacity: 1; transform: none; } }
+.envelope-btn {
+  margin: 34px auto 0;
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #fff, var(--pink-100));
+  border: 1px solid var(--pink-200);
+  border-radius: 999px;
+  padding: 14px 26px;
+  font-size: 1.05rem; font-weight: 500; color: var(--pink-600);
+  box-shadow: 0 8px 24px rgba(224,86,138,.2);
+  transition: transform .2s ease;
+}
+.envelope-btn:active { transform: scale(.96); }
+.env-icon { font-size: 1.3rem; }
+.s4-bouquet { margin: 46px 0 10px; animation: fadeUp 1.4s ease both; }
+.s4-bouquet img { width: min(78vw, 340px); margin: 0 auto; filter: drop-shadow(0 14px 30px rgba(224,86,138,.22)); }
+.s4-spacer { height: 60px; }
+
+/* ============================================================
+   القسم 5 — التفاعل
+   ============================================================ */
+#section-5 { z-index: 10; background: linear-gradient(170deg, #fff, var(--pink-50) 40%, var(--pink-100)); }
+.s5-inner {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 50px 22px 40px;
+  text-align: center;
+}
+.s5-video-wrap { position: relative; width: min(88vw, 360px); border-radius: 18px; overflow: hidden; box-shadow: 0 14px 40px rgba(74,43,58,.25); }
+.s5-video-wrap video { width: 100%; }
+.s5-video-play {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.3);
+  color: #fff; font-size: 3rem;
+}
+.s5-video-play.hidden { display: none; }
+.s5-music-btn {
+  margin-top: 26px;
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+  color: #fff; font-size: 1.05rem; font-weight: 600;
+  padding: 13px 30px; border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(224,86,138,.35);
+}
+.s5-dance-cat { margin-top: 20px; }
+.s5-dance-cat img { width: min(60vw, 240px); border-radius: 16px; }
+.yesno-block { margin-top: 56px; width: 100%; }
+.yesno-question { font-family: var(--serif-ar); font-size: clamp(1.4rem, 5.6vw, 1.9rem); font-weight: 700; color: var(--ink); margin-bottom: 30px; }
+.yesno-row { display: flex; justify-content: center; align-items: flex-end; gap: 34px; direction: ltr; }
+.yes-side, .no-side { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; }
+.gif-beg { width: 110px; border-radius: 12px; }
+.gif-beg.is-gone { display: none; }
+.yes-btn, .no-btn {
+  position: relative;
+  width: 110px; padding: 15px 0;
+  border-radius: 16px;
+  font-size: 1.25rem; font-weight: 700;
+  box-shadow: 0 8px 22px rgba(0,0,0,.14);
+}
+.yes-btn { background: linear-gradient(135deg, var(--pink-400), var(--pink-600)); color: #fff; }
+.no-btn  { background: #ececf0; color: #777; transition: transform .32s cubic-bezier(.5,-.2,.7,.2), opacity .32s ease; }
+.no-btn.kicked { transform: translateX(140vw) rotate(30deg); opacity: 0; }
+.gif-tap {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 14px);
+  transform: translateX(-50%);
+  width: 70px;
+  pointer-events: none;
+  display: none;
+}
+.gif-tap.is-visible { display: block; }
+.gif-kick { position: absolute; left: calc(100% + 10px); right: auto; bottom: 0; width: 80px; z-index: 3; display: none; }
+.gif-kick.is-kicking { display: block; }
+.yes-result { margin-top: 34px; animation: fadeUp .8s ease both; }
+.gif5-btn img { width: min(62vw, 250px); border-radius: 18px; box-shadow: 0 12px 34px rgba(224,86,138,.3); }
+.yes-result-hint { margin-top: 12px; color: var(--pink-600); font-weight: 500; }
+.s5-spacer { height: 70px; }
+
+/* ============================================================
+   القسم 6 — الختام
+   ============================================================ */
+#section-6 { z-index: 10; background: linear-gradient(170deg, #fff, var(--pink-50) 40%, var(--pink-100)); }
+.s6-inner {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 56px 22px 40px;
+  text-align: center;
+}
+.s6-line { font-family: var(--serif-ar); font-size: clamp(1.25rem, 5vw, 1.7rem); font-weight: 500; color: var(--ink); margin: 16px 0; }
+.s6-img { width: min(80vw, 330px); border-radius: 18px; box-shadow: 0 14px 38px rgba(74,43,58,.22); margin: 14px 0; }
+.s6-gap { height: 34vh; }
+.s6-finale { position: relative; }
+.s6-pulse {
+  font-family: var(--serif-ar);
+  font-size: clamp(1.5rem, 6.4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--pink-600);
+  margin-bottom: 18px;
+  text-shadow: 0 0 26px rgba(224,86,138,.4);
+  animation: pulse 1.3s ease-in-out infinite;
+}
+.restart-btn {
+  margin: 46px auto 0;
+  padding: 13px 30px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pink-400);
+  color: var(--pink-600); font-size: 1.05rem; font-weight: 600;
+  background: rgba(255,255,255,.6);
+}
+.s6-spacer { height: 60px; }
+
+/* ============================================================
+   نافذة الرسالة السينمائية
+   ============================================================ */
+#letter-modal { position: fixed; inset: 0; z-index: 150; }
+.letter-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(40, 16, 30, .45);
+  backdrop-filter: blur(6px);
+  animation: fadeIn .5s ease both;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.letter-paper {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(90vw, 420px);
+  max-height: 78vh;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(170deg, #fffdf8, #fff3f7);
+  border-radius: 18px;
+  padding: 34px 26px 30px;
+  overflow-y: auto;
+  box-shadow: 0 24px 70px rgba(40,16,30,.4);
+  animation: paperIn .8s cubic-bezier(.2,.9,.3,1.1) both;
+}
+@keyframes paperIn {
+  from { opacity: 0; transform: translate(-50%, -38%) scale(.86); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.letter-close {
+  position: sticky; top: 0; float: left;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--pink-100); color: var(--pink-600);
+  font-size: 1.3rem; line-height: 1;
+}
+.letter-content p {
+  font-family: var(--serif-ar);
+  font-size: 1.15rem;
+  line-height: 1.95;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 14px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.letter-content p.revealed { opacity: 1; transform: none; }
+.letter-hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 18px; }
+.letter-hearts span {
+  position: absolute; bottom: -20px;
+  color: var(--pink-400); opacity: .5;
+  animation: floatUp 6s linear infinite;
+}
+
+/* ---------- موبايل: ضبط Redmi 13 (~393px) ---------- */
+@media (max-width: 420px) {
+  .lock-keypad { grid-template-columns: repeat(3, 68px); gap: 14px; }
+  .lock-keypad button { width: 68px; height: 68px; }
+  .yesno-row { gap: 22px; }
+  .gif-kick { left: calc(100% + 8px); width: 66px; }
+}
+
+/* ---------- تقليل الحركة ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .15s !important; }
+}
+
+/* ============================================================
+   إضافات مكمّلة (يُبقي الخلفية العائمة ظاهرة فوق الأقسام،
+   ويضيف ظرف الرسالة السينمائي داخل النافذة)
+   ============================================================ */
+
+/* الخلفية العائمة تظهر عبر كامل الموقع (فوق الأقسام، تحت النوافذ)
+   وهي pointer-events: none أصلًا فلا تعيق أي ضغط */
+#float-bg { z-index: 50; }
+
+/* الظرف السينمائي داخل نافذة الرسالة: يتوسط الشاشة ثم "ينفتح" */
+.letter-env {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  filter: drop-shadow(0 12px 30px rgba(0,0,0,.35));
+  animation: envIn .7s cubic-bezier(.2,.9,.3,1.15) both;
+  pointer-events: none;
+}
+.letter-env.open { animation: envOpen .55s ease both; }
+@keyframes envIn {
+  from { opacity: 0; transform: scale(.4) translateY(40px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes envOpen {
+  to { opacity: 0; transform: scale(1.35) translateY(-30px); }
+}

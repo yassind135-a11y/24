@@ -1,0 +1,10 @@
+{
+  "name": "happy-3-months",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Happy 3 Months — Y ♡ R — موقع رومانسي بصفحة واحدة (Vanilla JS/CSS)",
+  "scripts": {
+    "dev": "node server.mjs"
+  }
+}

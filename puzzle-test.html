@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>puzzle test</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>body{overflow:auto} #section-3{position:static;display:block;overflow:visible}</style>
+</head>
+<body>
+<section id="section-3" class="section active">
+  <div class="puzzle-card">
+    <h2 class="puzzle-title"><span class="puzzle-icon">🧩</span> Put Us Together</h2>
+    <div class="puzzle-counter"><span id="puzzle-count">16</span> / 16 pieces</div>
+    <div class="puzzle-grid" id="puzzle-grid"></div>
+    <div class="puzzle-tray" id="puzzle-tray"></div>
+  </div>
+</section>
+<script>
+// نفس منطق التقطيع في main.js بالضبط
+const SIZE = 4, TOTAL = 16;
+const bgPos = i => `${(i % SIZE) * 100 / (SIZE - 1)}% ${Math.floor(i / SIZE) * 100 / (SIZE - 1)}%`;
+const grid = document.getElementById('puzzle-grid');
+const tray = document.getElementById('puzzle-tray');
+for (let i = 0; i < TOTAL; i++) {
+  const slot = document.createElement('div');
+  slot.className = 'puzzle-slot filled';
+  slot.style.backgroundPosition = bgPos(i);
+  grid.appendChild(slot);
+  const piece = document.createElement('div');
+  piece.className = 'puzzle-piece';
+  piece.style.backgroundPosition = bgPos(i);
+  tray.appendChild(piece);
+}
+</script>
+</body>
+</html>

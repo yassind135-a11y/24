@@ -1,0 +1,114 @@
+/* ============================================================
+   نظام الانتقال السينمائي — صندوق الهدية + الزهور + الستارة
+   يُستخدم في كل انتقال من قسم لآخر داخل نفس الصفحة.
+   الطبقة تغطي الشاشة كاملة (fullscreen) وتمنع اللمس أثناء الحركة.
+   ============================================================ */
+
+#transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;                 /* فوق كل شيء: الأقسام، النافذة، زر الصوت */
+  display: none;
+  overflow: hidden;
+  touch-action: none;
+  /* خلفية داكنة جدًا بدرجة أزرق/بنفسجي سينمائي */
+  background: radial-gradient(ellipse at 50% 42%, #241b3f 0%, #130e26 55%, #080614 100%);
+}
+#transition-overlay.active { display: block; }
+
+/* نسخة prefers-reduced-motion: Fade بسيط فقط */
+#transition-overlay.simple { transition: opacity .3s ease; }
+
+/* ---------- صندوق الهدية السينمائي (وسط الشاشة) ---------- */
+.t-gift {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 150px; height: 160px;
+  transform: translate(-50%, -50%);
+  opacity: 0;                   /* يظهر عبر JS (WAAPI) */
+}
+.t-gift-body {
+  position: absolute; bottom: 0; left: 14px; right: 14px; height: 92px;
+  background: linear-gradient(180deg, #7fb2ff, #3f6fe0);
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(63, 111, 224, .45), inset 0 3px 10px rgba(255,255,255,.35);
+}
+.t-gift-lid {
+  position: absolute; bottom: 88px; left: 4px; right: 4px; height: 30px;
+  background: linear-gradient(180deg, #9cc0ff, #4f7fe8);
+  border-radius: 9px;
+  box-shadow: 0 6px 18px rgba(63,111,224,.4);
+  transform-origin: 18% 100%;   /* ميلان الغطاء عند الفتح */
+  z-index: 2;
+}
+.t-gift-ribbon {
+  position: absolute; bottom: 0; left: 50%; width: 20px; height: 118px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #ffd6e6, #f78fb3);
+  border-radius: 5px;
+  z-index: 1;
+}
+.t-gift-bow {
+  position: absolute; bottom: 112px; left: 50%;
+  width: 56px; height: 30px;
+  transform: translateX(-50%);
+  transform-origin: 18% 100%;   /* يتحرك مع الغطاء */
+  z-index: 3;
+}
+.t-gift-bow::before, .t-gift-bow::after {
+  content: ''; position: absolute; top: 0;
+  width: 26px; height: 26px;
+  background: #f78fb3;
+  border-radius: 50% 50% 50% 0;
+  box-shadow: 0 3px 10px rgba(224,86,138,.5);
+}
+.t-gift-bow::before { left: 0;  transform: rotate(-45deg); }
+.t-gift-bow::after  { right: 0; transform: rotate(135deg); }
+.t-gift-glow {
+  position: absolute; top: 50%; left: 50%;
+  width: 280px; height: 280px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(150, 175, 255, .38), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- حقل الزهور ---------- */
+#t-flowers { position: absolute; inset: 0; }
+.t-flower {
+  position: absolute;
+  top: 50%; left: 50%;          /* كل الحركة عبر transform / opacity فقط */
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.t-flower img {
+  width: 100%; height: auto;
+  display: block;
+  -webkit-user-drag: none;
+  /* ظل ثابت خفيف — أغنى بصريًا بدون blur متحرك */
+  filter: drop-shadow(0 5px 14px rgba(0,0,0,.28));
+}
+
+/* ---------- جزيئات صغيرة عند فتح الصندوق (اختيارية) ---------- */
+.t-particle {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #cdd9ff;
+  box-shadow: 0 0 10px rgba(180, 200, 255, .8);
+  pointer-events: none;
+}
+
+/* ---------- تجميد أنيميشن دخول القسم التالي حتى بدء فتح الستار ---------- */
+.section.anim-hold,
+.section.anim-hold * {
+  animation-play-state: paused !important;
+}
+
+/* ---------- موبايل (Redmi 13 ~393px): صندوق أصغر ---------- */
+@media (max-width: 420px) {
+  .t-gift-glow { width: 210px; height: 210px; }
+}
